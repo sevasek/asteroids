@@ -1,5 +1,6 @@
 import pygame
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT, MENU_DEFAULT_FONT_SIZE, MENU_SECTION_PADDING, MENU_ELEMENT_PADDING
+import constants
+from constants import MENU_DEFAULT_FONT_SIZE, MENU_SECTION_PADDING, MENU_ELEMENT_PADDING, MENU_HORIZONTAL_MARGIN
 
 
 class MenuElement:
@@ -76,8 +77,8 @@ class Menu:
         bottom_height = self.bottom.get_height(font_getter)
 
         total_section_padding = MENU_SECTION_PADDING * 2
-        available_height = SCREEN_HEIGHT - top_height - middle_height - bottom_height - total_section_padding
-        middle_start_y = SCREEN_HEIGHT // 2 - middle_height // 2
+        available_height = constants.SCREEN_HEIGHT - top_height - middle_height - bottom_height - total_section_padding
+        middle_start_y = constants.SCREEN_HEIGHT // 2 - middle_height // 2
 
         y = MENU_SECTION_PADDING
         self._draw_section(screen, self.top, y, font_getter)
@@ -90,7 +91,7 @@ class Menu:
             self._draw_section(screen, self.middle, y, font_getter)
         y += middle_height + MENU_SECTION_PADDING
 
-        y = SCREEN_HEIGHT - MENU_SECTION_PADDING - bottom_height
+        y = constants.SCREEN_HEIGHT - MENU_SECTION_PADDING - bottom_height
         self._draw_section_down(screen, self.bottom, y, font_getter)
 
         pygame.display.flip()
@@ -101,10 +102,10 @@ class Menu:
             font = font_getter(element.font_size)
             text_surface = font.render(element.text, True, element.color)
             if element.x_offset is not None:
-                x = SCREEN_WIDTH // 2 + element.x_offset
+                x = constants.SCREEN_WIDTH // 2 + element.x_offset
                 rect = text_surface.get_rect(center=(x, y + text_surface.get_height() // 2))
             else:
-                rect = text_surface.get_rect(center=(SCREEN_WIDTH // 2, y + text_surface.get_height() // 2))
+                rect = text_surface.get_rect(center=(constants.SCREEN_WIDTH // 2, y + text_surface.get_height() // 2))
             screen.blit(text_surface, rect)
             y += text_surface.get_height() + section.padding
 
@@ -114,10 +115,10 @@ class Menu:
             font = font_getter(element.font_size)
             text_surface = font.render(element.text, True, element.color)
             if element.x_offset is not None:
-                x = SCREEN_WIDTH // 2 + element.x_offset
+                x = constants.SCREEN_WIDTH // 2 + element.x_offset
                 rect = text_surface.get_rect(center=(x, y + text_surface.get_height() // 2))
             else:
-                rect = text_surface.get_rect(center=(SCREEN_WIDTH // 2, y + text_surface.get_height() // 2))
+                rect = text_surface.get_rect(center=(constants.SCREEN_WIDTH // 2, y + text_surface.get_height() // 2))
             screen.blit(text_surface, rect)
             y += text_surface.get_height() + section.padding
 
@@ -142,9 +143,9 @@ class Menu:
             center_y = y + row_height // 2
 
             if element1.x_offset is not None:
-                x1 = SCREEN_WIDTH // 2 + element1.x_offset
+                x1 = constants.SCREEN_WIDTH // 2 + element1.x_offset
             else:
-                x1 = SCREEN_WIDTH // 2
+                x1 = constants.SCREEN_WIDTH // 2
             rect1 = text1.get_rect(center=(x1, center_y))
             screen.blit(text1, rect1)
 
@@ -154,9 +155,9 @@ class Menu:
                 text2 = font2.render(element2.text, True, element2.color)
 
                 if element2.x_offset is not None:
-                    x2 = SCREEN_WIDTH // 2 + element2.x_offset
+                    x2 = constants.SCREEN_WIDTH // 2 + element2.x_offset
                 else:
-                    x2 = SCREEN_WIDTH // 2
+                    x2 = constants.SCREEN_WIDTH // 2
                 rect2 = text2.get_rect(center=(x2, center_y))
                 screen.blit(text2, rect2)
 

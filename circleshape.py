@@ -1,5 +1,5 @@
 import pygame
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+import constants  # Import module instead of specific values
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
@@ -23,12 +23,12 @@ class CircleShape(pygame.sprite.Sprite):
 
     def wrap_position(self):
         if self.position.x < -self.radius:
-            self.position.x = SCREEN_WIDTH + self.radius
-        elif self.position.x > SCREEN_WIDTH + self.radius:
+            self.position.x = constants.SCREEN_WIDTH + self.radius
+        elif self.position.x > constants.SCREEN_WIDTH + self.radius:
             self.position.x = -self.radius
         if self.position.y < -self.radius:
-            self.position.y = SCREEN_HEIGHT + self.radius
-        elif self.position.y > SCREEN_HEIGHT + self.radius:
+            self.position.y = constants.SCREEN_HEIGHT + self.radius
+        elif self.position.y > constants.SCREEN_HEIGHT + self.radius:
             self.position.y = -self.radius
 
     def collides_with(self, other):

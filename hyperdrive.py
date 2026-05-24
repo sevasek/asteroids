@@ -1,6 +1,7 @@
 import random
 import math
 import pygame
+import constants
 from constants import (
     HYPERDRIVE_DURATION,
     HYPERDRIVE_STAR_COUNT,
@@ -9,8 +10,6 @@ from constants import (
     HYPERDRIVE_COLOR,
     HYPERDRIVE_TRANSITION_TIME,
     HYPERDRIVE_WARP_START_TIME,
-    SCREEN_WIDTH,
-    SCREEN_HEIGHT,
 )
 
 
@@ -39,8 +38,8 @@ class HyperdriveStar:
         y = math.sin(self.angle) * radius
 
         scale = HYPERDRIVE_FOV / self.z
-        screen_x = x * scale + SCREEN_WIDTH // 2
-        screen_y = y * scale + SCREEN_HEIGHT // 2
+        screen_x = x * scale + constants.SCREEN_WIDTH // 2
+        screen_y = y * scale + constants.SCREEN_HEIGHT // 2
         size = max(1, int(3 * scale / 20))
         return screen_x, screen_y, size
 
@@ -61,8 +60,8 @@ class Hyperdrive:
 
     def _init_transition_stars(self, starfield):
         for star in starfield.stars:
-            x = star.position.x - SCREEN_WIDTH / 2
-            y = star.position.y - SCREEN_HEIGHT / 2
+            x = star.position.x - constants.SCREEN_WIDTH / 2
+            y = star.position.y - constants.SCREEN_HEIGHT / 2
             z = HYPERDRIVE_FOV
             self.transition_stars.append({
                 "x": x,
@@ -75,7 +74,7 @@ class Hyperdrive:
 
     def _get_surface(self):
         if self._star_surface is None:
-            self._star_surface = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
+            self._star_surface = pygame.Surface((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT), pygame.SRCALPHA)
         return self._star_surface
 
     def update(self, dt):
@@ -121,8 +120,8 @@ class Hyperdrive:
             for star in self.transition_stars:
                 if star["z"] > 0:
                     scale = HYPERDRIVE_FOV / star["z"]
-                    screen_x = star["x"] * scale + SCREEN_WIDTH // 2
-                    screen_y = star["y"] * scale + SCREEN_HEIGHT // 2
+                    screen_x = star["x"] * scale + constants.SCREEN_WIDTH // 2
+                    screen_y = star["y"] * scale + constants.SCREEN_HEIGHT // 2
                     size = max(1, int(star["base_size"] * scale / 20))
 
                     pygame.draw.circle(screen, HYPERDRIVE_COLOR, (int(screen_x), int(screen_y)), size)
@@ -136,8 +135,8 @@ class Hyperdrive:
         self._draw_ship(screen)
 
     def _draw_ship(self, screen):
-        center_x = SCREEN_WIDTH // 2
-        center_y = SCREEN_HEIGHT // 2
+        center_x = constants.SCREEN_WIDTH // 2
+        center_y = constants.SCREEN_HEIGHT // 2
         base_size = 20
         scaled_size = int(base_size * self.ship_scale)
 

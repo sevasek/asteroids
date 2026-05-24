@@ -1,6 +1,7 @@
 from __future__ import annotations
 import random
 import sys
+import constants
 
 
 def _check_pygame():
@@ -40,8 +41,6 @@ from constants import (
     LEADERBOARD_PROMPT_SIZE,
     LEADERBOARD_TITLE_SIZE,
     MAX_DELTA_TIME,
-    SCREEN_HEIGHT,
-    SCREEN_WIDTH,
 )
 from asteroid import Asteroid
 from hyperdrive import Hyperdrive
@@ -69,7 +68,7 @@ def create_groups():
 
 
 def init_game():
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    player = Player(constants.SCREEN_WIDTH / 2, constants.SCREEN_HEIGHT / 2)
     AsteroidField()
     return player
 
@@ -98,7 +97,7 @@ def draw_game_over(screen, score, starfield, leaderboard=None):
     menu.draw(screen, starfield, middle_pairs=True if leaderboard else False)
 
 
-def poll_events(menu_mode=False):
+def poll_events(menu_mode=False, starfield=None):
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             return "quit"
@@ -107,6 +106,10 @@ def poll_events(menu_mode=False):
                 return "menu" if menu_mode else "quit"
             if event.key == pygame.K_RETURN:
                 return "retry"
+        if event.type == pygame.VIDEORESIZE:
+            constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT = event.w, event.h
+            if starfield:
+                starfield.resize()
     return None
 
 
@@ -166,7 +169,7 @@ def draw_score(screen, score):
     if _hud_font is None:
         _hud_font = pygame.font.Font(None, HUD_SCORE_SIZE)
     text = _hud_font.render(f"SCORE: {score}", True, "white")
-    text_rect = text.get_rect(center=(SCREEN_WIDTH // 2, 40))
+    text_rect = text.get_rect(center=(constants.SCREEN_WIDTH // 2, 40))
     screen.blit(text, text_rect)
 
 
@@ -215,7 +218,7 @@ def run_game(screen, starfield, audio_enabled, run_hyperdrive=True):
     while True:
         dt = min(clock.tick(60) / 1000, MAX_DELTA_TIME)
 
-        if poll_events() == "quit":
+        if poll_events(starfield=starfield) == "quit":
             return False, score
 
         starfield.update(dt)
@@ -297,7 +300,19 @@ def get_player_name(screen, score, starfield):
 
 def main():
     pygame.init()
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    # Support fullscreen via command line argument
+    fullscreen = "--fullscreen" in sys.argv or "-f" in sys.argv
+
+    if fullscreen:
+        desktop_size = pygame.display.get_desktop_sizes()[0]
+        screen = pygame.display.set_mode(desktop_size, pygame.FULLSCREEN | pygame.SCALED)
+    else:
+        screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT), pygame.RESIZABLE)
+
+    # CRITICAL: Update the constants module with actual screen size
+    # This propagates to all other files that reference constants.SCREEN_WIDTH/HEIGHT
+    constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT = screen.get_size()
     leaderboard = Leaderboard()
     starfield = StarField()
     clock = pygame.time.Clock()
@@ -319,7 +334,7 @@ def main():
 
             waiting = True
             while waiting:
-                event = poll_events(menu_mode=True)
+                event = poll_events(menu_mode=True, starfield=starfield)
                 if event == "quit":
                     return
                 if event == "retry":
@@ -346,7 +361,7 @@ def main():
 
                 draw_game_over(screen, score, starfield, leaderboard if show_leaderboard else None)
 
-                event = poll_events()
+                event = poll_events(starfield=starfield)
                 if event == "quit":
                     return
                 if event == "menu":
