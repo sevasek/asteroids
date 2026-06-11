@@ -7,6 +7,8 @@ from constants import (
     ASTEROID_MAX_RADIUS,
     ASTEROID_MIN_RADIUS,
     ASTEROID_SPAWN_RATE_SECONDS,
+    DIFFICULTY_MIN_SPAWN_RATE,
+    DIFFICULTY_SCORE_STEP,
 )
 
 class AsteroidField(pygame.sprite.Sprite):
@@ -36,6 +38,7 @@ class AsteroidField(pygame.sprite.Sprite):
     def __init__(self):
         pygame.sprite.Sprite.__init__(self, self.containers)
         self.spawn_timer = 0.0
+        self.score = 0
 
     def spawn(self, radius, position, velocity):
         asteroid = Asteroid(position.x, position.y, radius)
@@ -44,7 +47,10 @@ class AsteroidField(pygame.sprite.Sprite):
     def _get_spawn_rate(self):
         base_area = 1280 * 720
         current_area = constants.SCREEN_WIDTH * constants.SCREEN_HEIGHT
-        return ASTEROID_SPAWN_RATE_SECONDS * (base_area / current_area)
+        area_scale = base_area / current_area
+        difficulty_scale = 1.0 / (1.0 + self.score / DIFFICULTY_SCORE_STEP)
+        rate = ASTEROID_SPAWN_RATE_SECONDS * area_scale * difficulty_scale
+        return max(DIFFICULTY_MIN_SPAWN_RATE * area_scale, rate)
 
     def update(self, dt):
         self.spawn_timer += dt

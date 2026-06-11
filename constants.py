@@ -58,6 +58,10 @@ ASTEROID_SPAWN_RATE_SECONDS = 0.8
 ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS
 ASTEROID_SPLIT_VELOCITY_MULTIPLIER = 1.2
 
+# Difficulty progression
+DIFFICULTY_SCORE_STEP = 100       # score at which spawn interval halves
+DIFFICULTY_MIN_SPAWN_RATE = 0.20  # fastest allowed spawn interval (seconds)
+
 # Game settings
 GAME_OVER_TEXT_SIZE = 60
 GAME_OVER_SUBTEXT_SIZE = 30

@@ -148,3 +148,9 @@ The game automatically generates two log files (gitignored by default):
 - `game_events.jsonl`: Event logs for asteroid destruction, splits, and player hits
 
 These files are excluded from version control via `.gitignore`.
+
+## 🚀 Roadmap & Future Releases
+
+- **Post-game replay & stats viewer** — surface the existing `game_state.jsonl` and `game_events.jsonl` logs in a post-game screen, showing a trajectory replay and per-session stats (shots fired, accuracy, survival time).
+- ✅ **Difficulty progression** — `ASTEROID_SPAWN_RATE` now scales dynamically: spawn interval halves every `DIFFICULTY_SCORE_STEP` (100) points via `1/(1+score/100)`, floored at `DIFFICULTY_MIN_SPAWN_RATE` (0.20 s).
+- **Standalone `.app` bundle** — package the game with PyInstaller so it ships as a self-contained macOS app, removing the need for Python/uv setup described in the installation steps.

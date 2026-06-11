@@ -69,8 +69,8 @@ def create_groups():
 
 def init_game():
     player = Player(constants.SCREEN_WIDTH / 2, constants.SCREEN_HEIGHT / 2)
-    AsteroidField()
-    return player
+    asteroid_field = AsteroidField()
+    return player, asteroid_field
 
 
 def draw_game_over(screen, score, starfield, leaderboard=None):
@@ -209,7 +209,7 @@ def run_game(screen, starfield, audio_enabled, run_hyperdrive=True):
 
     updatable, drawable, asteroids, shots = create_groups()
     explosion_particles = []
-    player = init_game()
+    player, asteroid_field = init_game()
     clock = pygame.time.Clock()
     score = 0
     survival_elapsed = 0
@@ -225,6 +225,7 @@ def run_game(screen, starfield, audio_enabled, run_hyperdrive=True):
 
         log_state(player, drawable, asteroids, shots)
 
+        asteroid_field.score = score
         updatable.update(dt)
 
         explosion_particles = [p for p in explosion_particles if not p.update(dt)]
