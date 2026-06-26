@@ -75,6 +75,10 @@ uv run python main.py
 
 # With pip (activate venv first)
 python main.py
+
+# Fullscreen mode (either flag works)
+uv run python main.py --fullscreen
+uv run python main.py -f
 ```
 
 ## How to Play
@@ -92,6 +96,7 @@ python main.py
 
 ## Game Rules
 - Destroy asteroids by shooting them to earn 10 points per asteroid
+- Survive longer — earn 1 point per second of survival in addition to shooting
 - Build hit combos — consecutive kills play ascending musical notes
 - Asteroids come in 3 sizes:
   - Large: Splits into 2 medium asteroids when shot
@@ -177,3 +182,6 @@ These files are the foundation for a planned post-game replay and stats viewer.
 - **Enemy UFOs** — restore the original arcade's small and large flying saucers that patrol the field and shoot back at the player; large saucers fire randomly, small ones aim at the ship
 - **Power-up drops** — large asteroids occasionally drop collectibles: a timed shield (absorbs one hit), rapid fire (halves shoot cooldown), or spread shot (3-way burst)
 - **Cloud leaderboard** — replace the local JSON leaderboard with a lightweight REST backend so scores persist across machines and players can compete globally
+- **Pause menu** — `P` key pauses the game and shows a translucent overlay with "Resume" and "Quit to Menu" options; low-effort QoL that any arcade game needs
+- **Sound toggle** — in-game `M`/`S` keys to independently mute music and SFX without leaving the game; hooks into the existing `audio_enabled` flag and `stop_music()`/`start_music()` API
+- **Wave mode** — alternative to endless spawning: clear a finite wave of large asteroids, earn a 5-second breather, then face a larger wave; each wave adds 2 asteroids and a speed bump; uses the existing `AsteroidField` and difficulty constants with a wave counter overlay
