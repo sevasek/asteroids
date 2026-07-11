@@ -89,6 +89,12 @@ MENU_SECTION_PADDING = 20
 MENU_ELEMENT_PADDING = 5
 MENU_HORIZONTAL_MARGIN = 50
 
+# Replay & stats screen
+REPLAY_BOX_MARGIN = 80              # margin around the flight-path minimap box
+REPLAY_LINE_COLOR = (100, 200, 255)
+REPLAY_START_COLOR = (80, 255, 120)
+REPLAY_END_COLOR = (255, 80, 80)
+
 # Events
 EVENT_QUIT = "quit"
 EVENT_RETRY = "retry"
