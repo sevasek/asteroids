@@ -4,6 +4,7 @@ import random
 import pygame
 from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_SHOOT_COOLDOWN_SECONDS, PLAYER_SPEED, PLAYER_TURN_SPEED, PLAYER_SHOOT_SPEED, EXHAUST_PARTICLE_LIFETIME_MIN, EXHAUST_PARTICLE_LIFETIME_MAX, EXHAUST_PARTICLE_SIZE_MIN, EXHAUST_PARTICLE_SIZE_MAX, EXHAUST_SPREAD_ANGLE, EXHAUST_EMISSION_RATE_MIN, EXHAUST_EMISSION_RATE_MAX, EXHAUST_MAX_PARTICLES, EXHAUST_PARTICLE_SPEED_MIN, EXHAUST_PARTICLE_SPEED_MAX, EXHAUST_COLORS, EXHAUST_INTENSITY_CAP
 from circleshape import CircleShape
+from logger import log_event
 from shot import Shot
 
 
@@ -194,6 +195,7 @@ class Player(CircleShape):
         return triangle_circle_collision(self.triangle(), other.position, other.radius)
 
     def shoot(self):
+        log_event("shot_fired")
         shot = Shot(self.position.x, self.position.y)
         shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
 

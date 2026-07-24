@@ -49,8 +49,10 @@ from logger import log_state, log_event, reset_logger
 from menu import Menu, MenuElement
 from player import Player
 from asteroidfield import AsteroidField
+from replay import draw_replay_stats
 from shot import Shot
 from starfield import StarField
+from stats import compute_session_stats, extract_trajectory
 
 
 def create_groups():
@@ -86,6 +88,7 @@ def draw_game_over(screen, score, starfield, leaderboard=None):
         else:
             menu.add_to_middle(MenuElement("Press ENTER to restart", font_size=GAME_OVER_RETRY_TEXT_SIZE))
             menu.add_to_bottom(MenuElement("Press ESC for menu", font_size=GAME_OVER_RETRY_TEXT_SIZE))
+            menu.add_to_bottom(MenuElement("Press V for stats & replay", font_size=GAME_OVER_RETRY_TEXT_SIZE))
             menu.draw(screen, starfield)
             return
     else:
@@ -94,10 +97,11 @@ def draw_game_over(screen, score, starfield, leaderboard=None):
 
     menu.add_to_bottom(MenuElement("Press ENTER to restart", font_size=GAME_OVER_RETRY_TEXT_SIZE))
     menu.add_to_bottom(MenuElement("Press ESC for menu", font_size=GAME_OVER_RETRY_TEXT_SIZE))
+    menu.add_to_bottom(MenuElement("Press V for stats & replay", font_size=GAME_OVER_RETRY_TEXT_SIZE))
     menu.draw(screen, starfield, middle_pairs=True if leaderboard else False)
 
 
-def poll_events(menu_mode=False, starfield=None):
+def poll_events(menu_mode=False, starfield=None, allow_stats=False):
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             return "quit"
@@ -106,11 +110,30 @@ def poll_events(menu_mode=False, starfield=None):
                 return "menu" if menu_mode else "quit"
             if event.key == pygame.K_RETURN:
                 return "retry"
+            if allow_stats and event.key == pygame.K_v:
+                return "stats"
         if event.type == pygame.VIDEORESIZE:
             constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT = event.w, event.h
             if starfield:
                 starfield.resize()
     return None
+
+
+def show_stats_screen(screen, starfield, score, survival_time):
+    stats = compute_session_stats(score, survival_time)
+    trajectory = extract_trajectory()
+    clock = pygame.time.Clock()
+
+    while True:
+        dt = clock.tick(60) / 1000
+        starfield.update(dt)
+        draw_replay_stats(screen, stats, trajectory, starfield)
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return "quit"
+            if event.type == pygame.KEYDOWN and event.key in (pygame.K_RETURN, pygame.K_ESCAPE):
+                return None
 
 
 def get_explosion_particle_count(radius):
@@ -213,13 +236,15 @@ def run_game(screen, starfield, audio_enabled, run_hyperdrive=True):
     clock = pygame.time.Clock()
     score = 0
     survival_elapsed = 0
+    total_time = 0.0
     _first_asteroid_spawned = False
 
     while True:
         dt = min(clock.tick(60) / 1000, MAX_DELTA_TIME)
+        total_time += dt
 
         if poll_events(starfield=starfield) == "quit":
-            return False, score
+            return False, score, total_time
 
         starfield.update(dt)
 
@@ -244,7 +269,7 @@ def run_game(screen, starfield, audio_enabled, run_hyperdrive=True):
             survival_elapsed -= 1
 
         if player_hit:
-            return True, score
+            return True, score, total_time
 
         draw(screen, drawable, starfield, explosion_particles, score)
 
@@ -341,7 +366,7 @@ def main():
                 if event == "retry":
                     waiting = False
 
-            result, score = run_game(screen, starfield, audio_enabled)
+            result, score, survival_time = run_game(screen, starfield, audio_enabled)
             if result is False:
                 return
 
@@ -362,7 +387,7 @@ def main():
 
                 draw_game_over(screen, score, starfield, leaderboard if show_leaderboard else None)
 
-                event = poll_events(starfield=starfield)
+                event = poll_events(starfield=starfield, allow_stats=True)
                 if event == "quit":
                     return
                 if event == "menu":
@@ -371,9 +396,12 @@ def main():
                 if event == "retry":
                     retry = True
                     go_to_start = False
+                if event == "stats":
+                    if show_stats_screen(screen, starfield, score, survival_time) == "quit":
+                        return
 
             if not go_to_start:
-                result, score = run_game(screen, starfield, audio_enabled)
+                result, score, survival_time = run_game(screen, starfield, audio_enabled)
                 if result is False:
                     return
 

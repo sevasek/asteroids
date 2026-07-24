@@ -93,6 +93,7 @@ uv run python main.py -f
 | `SPACE` | Shoot projectiles (0.3 s cooldown) |
 | `ENTER` | Start game / Restart after game over |
 | `ESC` | Return to menu / Quit game |
+| `V` | View post-game stats & replay (from the game-over screen) |
 
 ## Game Rules
 - Destroy asteroids by shooting them to earn 10 points per asteroid
@@ -118,6 +119,8 @@ asteroids/                  # Repository root
 ├── circleshape.py          # Base class for circular game objects
 ├── constants.py            # All tunable settings (single source of truth)
 ├── logger.py               # JSONL game state and event logging
+├── stats.py                # Post-game stats computation from JSONL logs
+├── replay.py               # Post-game trajectory replay & stats screen
 ├── hyperdrive.py           # Star Wars-style warp tunnel intro
 ├── starfield.py            # Twinkling star background
 ├── menu.py                 # Dynamic menu system with auto-layout
@@ -126,7 +129,7 @@ asteroids/                  # Repository root
 ├── music.py                # Procedural background music sequencer
 ├── sfx/                    # Pre-generated sound effect assets
 ├── music/                  # Pre-generated music track assets
-├── tests/                  # Unit tests (player, leaderboard, difficulty)
+├── tests/                  # Unit tests (player, leaderboard, difficulty, stats)
 ├── pyproject.toml          # Project metadata and dependencies
 ├── uv.lock                 # Dependency lock file
 └── .python-version         # Python version specification
@@ -167,15 +170,15 @@ The game automatically generates two log files (gitignored by default):
 - `game_state.jsonl`: Periodic snapshots of game state (player position, asteroids, shots) every second for up to 16 seconds per session
 - `game_events.jsonl`: Event logs for asteroid destruction, splits, and player hits
 
-These files are the foundation for a planned post-game replay and stats viewer.
+These files power the post-game replay and stats viewer — press `V` on the game-over screen to see shots fired, accuracy, survival time, and a trajectory replay of the run.
 
 ## 🚀 Roadmap & Future Releases
 
 ### In Progress
 - ✅ **Difficulty progression** — spawn interval halves every 100 points, floored at 0.20 s
+- ✅ **Post-game replay & stats viewer** — surfaces the existing `game_state.jsonl` / `game_events.jsonl` logs in a post-game screen, showing a trajectory replay and per-session stats (shots fired, accuracy, survival time). Press `V` on the game-over screen to view it.
 
 ### Planned
-- **Post-game replay & stats viewer** — surface the existing `game_state.jsonl` / `game_events.jsonl` logs in a post-game screen, showing a trajectory replay and per-session stats (shots fired, accuracy, survival time)
 - **Standalone `.app` bundle** — package the game with PyInstaller so it ships as a self-contained macOS app
 
 ### Future Ideas
