@@ -30,3 +30,6 @@ build/
 dist/
 *.spec
 .venv/
+
+# Code review notes
+REVIEW.md
