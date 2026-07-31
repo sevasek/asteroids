@@ -1,9 +1,15 @@
 import json
 import math
-from constants import LOG_MAX_SECONDS, LOG_FPS, LOG_SPRITE_SAMPLE_LIMIT
+import os
 from datetime import datetime
 
+from constants import LOG_FPS, LOG_MAX_SECONDS, LOG_SPRITE_SAMPLE_LIMIT
+from paths import data_dir
+
 __all__ = ["log_state", "log_event", "reset_logger"]
+
+STATE_LOG_PATH = os.path.join(data_dir(), "game_state.jsonl")
+EVENTS_LOG_PATH = os.path.join(data_dir(), "game_events.jsonl")
 
 _frame_count = 0
 _state_log_initialized = False
@@ -69,7 +75,7 @@ def log_state(player, drawable, asteroids, shots):
     }
 
     mode = "w" if not _state_log_initialized else "a"
-    with open("game_state.jsonl", mode) as f:
+    with open(STATE_LOG_PATH, mode) as f:
         f.write(json.dumps(entry) + "\n")
 
     _state_log_initialized = True
@@ -89,7 +95,7 @@ def log_event(event_type, **details):
     }
 
     mode = "w" if not _event_log_initialized else "a"
-    with open("game_events.jsonl", mode) as f:
+    with open(EVENTS_LOG_PATH, mode) as f:
         f.write(json.dumps(event) + "\n")
 
     _event_log_initialized = True

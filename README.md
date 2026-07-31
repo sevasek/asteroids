@@ -6,6 +6,7 @@ A feature-rich Asteroids arcade game clone built with Pygame and Python 3.13+, f
 - [Description](#description)
 - [Features](#features)
 - [Installation](#installation)
+- [Building a Standalone macOS App](#building-a-standalone-macos-app)
 - [How to Play](#how-to-play)
 - [Game Rules](#game-rules)
 - [Project Structure](#project-structure)
@@ -81,6 +82,23 @@ uv run python main.py --fullscreen
 uv run python main.py -f
 ```
 
+## Building a Standalone macOS App
+
+Package the game as a self-contained `.app` bundle (no Python or dependencies required to run it) using [PyInstaller](https://pyinstaller.org/):
+
+```bash
+./build_app.sh
+```
+
+This produces `dist/Asteroids.app`, which bundles the interpreter, pygame/numpy, and the `music/`/`sfx/` assets. Launch it like any macOS app:
+```bash
+open dist/Asteroids.app
+```
+
+Save data (leaderboard and session logs) is written to `~/Library/Application Support/Asteroids/` when running the bundled app, since the app's working directory isn't reliably writable when launched from Finder. When running from source (`python main.py`), save data stays in the project directory as before.
+
+`build/` and `dist/` are gitignored — rerun `./build_app.sh` any time to produce a fresh build.
+
 ## How to Play
 
 ### Controls
@@ -127,6 +145,8 @@ asteroids/                  # Repository root
 ├── leaderboard.py          # Persistent high score leaderboard
 ├── audio.py                # Hit-combo SFX engine (pentatonic scale)
 ├── music.py                # Procedural background music sequencer
+├── paths.py                # Resource/data path resolution (source vs. bundled .app)
+├── build_app.sh            # Builds dist/Asteroids.app via PyInstaller
 ├── sfx/                    # Pre-generated sound effect assets
 ├── music/                  # Pre-generated music track assets
 ├── tests/                  # Unit tests (player, leaderboard, difficulty, stats)
@@ -177,9 +197,7 @@ These files power the post-game replay and stats viewer — press `V` on the gam
 ### In Progress
 - ✅ **Difficulty progression** — spawn interval halves every 100 points, floored at 0.20 s
 - ✅ **Post-game replay & stats viewer** — surfaces the existing `game_state.jsonl` / `game_events.jsonl` logs in a post-game screen, showing a trajectory replay and per-session stats (shots fired, accuracy, survival time). Press `V` on the game-over screen to view it.
-
-### Planned
-- **Standalone `.app` bundle** — package the game with PyInstaller so it ships as a self-contained macOS app
+- ✅ **Standalone `.app` bundle** — package the game with PyInstaller so it ships as a self-contained macOS app. Run `./build_app.sh` to produce `dist/Asteroids.app`. See [Building a Standalone macOS App](#building-a-standalone-macos-app).
 
 ### Future Ideas
 - **Enemy UFOs** — restore the original arcade's small and large flying saucers that patrol the field and shoot back at the player; large saucers fire randomly, small ones aim at the ship
