@@ -24,4 +24,12 @@ leaderboard.json
 
 # Test artifacts
 test_leaderboard.json
+
+# PyInstaller build output
+build/
+dist/
+*.spec
 .venv/
+
+# Code review notes
+REVIEW.md

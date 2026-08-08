@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import random
 import sys
+
 import constants
 
 
@@ -16,7 +18,9 @@ def _check_pygame():
 _check_pygame()
 
 import pygame
-from music import init_music, start_music, stop_music
+
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 from constants import (
     AUDIO_SAMPLE_RATE,
     EXHAUST_COLORS,
@@ -42,13 +46,13 @@ from constants import (
     LEADERBOARD_TITLE_SIZE,
     MAX_DELTA_TIME,
 )
-from asteroid import Asteroid
 from hyperdrive import Hyperdrive
 from leaderboard import Leaderboard
-from logger import log_state, log_event, reset_logger
+from logger import log_event, log_state, reset_logger
 from menu import Menu, MenuElement
+from music import init_music, start_music, stop_music
+from paths import resource_path
 from player import Player
-from asteroidfield import AsteroidField
 from replay import draw_replay_stats
 from shot import Shot
 from starfield import StarField
@@ -217,7 +221,7 @@ def run_game(screen, starfield, audio_enabled, run_hyperdrive=True):
 
         if audio_enabled:
             try:
-                hyperdrive_sound = pygame.mixer.Sound("sfx/hyperdrive.mp3")
+                hyperdrive_sound = pygame.mixer.Sound(resource_path("sfx/hyperdrive.mp3"))
                 hyperdrive_sound.play()
             except Exception as e:
                 print(f"Failed to play hyperdrive sound: {e}")

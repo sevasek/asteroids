@@ -2,9 +2,10 @@ import json
 import os
 from datetime import date
 
-from constants import LEADERBOARD_MAX_SCORES, LEADERBOARD_MAX_NAME_LENGTH
+from constants import LEADERBOARD_MAX_NAME_LENGTH, LEADERBOARD_MAX_SCORES
+from paths import data_dir
 
-LEADERBOARD_FILE = "leaderboard.json"
+LEADERBOARD_FILE = os.path.join(data_dir(), "leaderboard.json")
 
 
 class Leaderboard:

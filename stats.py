@@ -1,8 +1,10 @@
 import json
 import os
 
-EVENTS_PATH = "game_events.jsonl"
-STATE_PATH = "game_state.jsonl"
+from paths import data_dir
+
+EVENTS_PATH = os.path.join(data_dir(), "game_events.jsonl")
+STATE_PATH = os.path.join(data_dir(), "game_state.jsonl")
 
 
 def _read_jsonl(path):

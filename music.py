@@ -1,7 +1,10 @@
 import os
+
 import pygame
 
-MUSIC_DIR = os.path.join(os.path.dirname(__file__), "music")
+from paths import resource_path
+
+MUSIC_DIR = resource_path("music")
 MUSIC_FILES = [
     "0_drums.mp3",
     "1_bass.mp3",
