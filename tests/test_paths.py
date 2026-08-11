@@ -54,7 +54,7 @@ class TestDataDir(unittest.TestCase):
         expected = os.path.dirname(os.path.abspath(paths.__file__))
         self.assertEqual(paths.data_dir(), expected)
 
-    def test_frozen_mode_uses_application_support_and_creates_it(self):
+    def test_frozen_mode_uses_application_support_without_creating_it(self):
         sys.frozen = True
         with tempfile.TemporaryDirectory() as home:
             fake_target = os.path.join(
@@ -64,7 +64,28 @@ class TestDataDir(unittest.TestCase):
                 result = paths.data_dir()
 
             self.assertEqual(result, fake_target)
-            self.assertTrue(os.path.isdir(fake_target))
+            self.assertFalse(os.path.isdir(fake_target))
+
+
+class TestEnsureDir(unittest.TestCase):
+    def test_creates_missing_directory_and_parents(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = os.path.join(tmp, "a", "b", "c")
+            self.assertFalse(os.path.isdir(target))
+
+            result = paths.ensure_dir(target)
+
+            self.assertEqual(result, target)
+            self.assertTrue(os.path.isdir(target))
+
+    def test_existing_directory_is_a_noop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = paths.ensure_dir(tmp)
+            self.assertEqual(result, tmp)
+            self.assertTrue(os.path.isdir(tmp))
+
+    def test_empty_path_is_a_noop(self):
+        self.assertEqual(paths.ensure_dir(""), "")
 
 
 if __name__ == "__main__":

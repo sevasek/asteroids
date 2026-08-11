@@ -1,3 +1,5 @@
+import shutil
+import tempfile
 import unittest
 import os
 import sys
@@ -36,6 +38,19 @@ class TestLeaderboard(unittest.TestCase):
             self.leaderboard.add_score(f"P{i}", i * 100)
         scores = self.leaderboard.get_top()
         self.assertLessEqual(len(scores), 10)
+
+    def test_save_creates_missing_parent_directories(self):
+        tmp_root = tempfile.mkdtemp()
+        try:
+            nested_file = os.path.join(tmp_root, "nested", "dir", "leaderboard.json")
+            leaderboard = Leaderboard(nested_file)
+            self.assertFalse(os.path.isdir(os.path.dirname(nested_file)))
+
+            leaderboard.add_score("AAA", 100)
+
+            self.assertTrue(os.path.isfile(nested_file))
+        finally:
+            shutil.rmtree(tmp_root)
 
 
 if __name__ == "__main__":
