@@ -17,9 +17,18 @@ def data_dir() -> str:
     (e.g. launched from Finder), so data is stored under
     ~/Library/Application Support/Asteroids/. When running from source,
     the current directory is used to preserve existing behavior.
+
+    Pure path computation only — does not touch the filesystem, so
+    importing modules that call this at module load time has no side
+    effects. Callers that write files should call ensure_dir() first.
     """
     if getattr(sys, "frozen", False):
-        path = os.path.expanduser("~/Library/Application Support/Asteroids")
-        os.makedirs(path, exist_ok=True)
-        return path
+        return os.path.expanduser("~/Library/Application Support/Asteroids")
     return os.path.dirname(os.path.abspath(__file__))
+
+
+def ensure_dir(path: str) -> str:
+    """Create path (and parents) if missing, and return it unchanged."""
+    if path:
+        os.makedirs(path, exist_ok=True)
+    return path

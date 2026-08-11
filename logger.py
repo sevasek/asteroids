@@ -4,7 +4,7 @@ import os
 from datetime import datetime
 
 from constants import LOG_FPS, LOG_MAX_SECONDS, LOG_SPRITE_SAMPLE_LIMIT
-from paths import data_dir
+from paths import data_dir, ensure_dir
 
 __all__ = ["log_state", "log_event", "reset_logger"]
 
@@ -75,6 +75,7 @@ def log_state(player, drawable, asteroids, shots):
     }
 
     mode = "w" if not _state_log_initialized else "a"
+    ensure_dir(os.path.dirname(STATE_LOG_PATH))
     with open(STATE_LOG_PATH, mode) as f:
         f.write(json.dumps(entry) + "\n")
 
@@ -95,6 +96,7 @@ def log_event(event_type, **details):
     }
 
     mode = "w" if not _event_log_initialized else "a"
+    ensure_dir(os.path.dirname(EVENTS_LOG_PATH))
     with open(EVENTS_LOG_PATH, mode) as f:
         f.write(json.dumps(event) + "\n")
 

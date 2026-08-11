@@ -3,7 +3,7 @@ import os
 from datetime import date
 
 from constants import LEADERBOARD_MAX_NAME_LENGTH, LEADERBOARD_MAX_SCORES
-from paths import data_dir
+from paths import data_dir, ensure_dir
 
 LEADERBOARD_FILE = os.path.join(data_dir(), "leaderboard.json")
 
@@ -23,6 +23,7 @@ class Leaderboard:
             return []
 
     def save(self):
+        ensure_dir(os.path.dirname(self.filepath))
         with open(self.filepath, "w") as f:
             json.dump(self.scores, f, indent=2)
 
