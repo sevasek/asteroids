@@ -25,7 +25,7 @@ def reset_logger():
     _start_time = datetime.now()
 
 
-def log_state(player, drawable, asteroids, shots):
+def log_state(player, drawable, asteroids, shots, state_path=STATE_LOG_PATH):
     global _frame_count, _state_log_initialized
 
     if _frame_count > LOG_FPS * LOG_MAX_SECONDS:
@@ -75,14 +75,14 @@ def log_state(player, drawable, asteroids, shots):
     }
 
     mode = "w" if not _state_log_initialized else "a"
-    ensure_dir(os.path.dirname(STATE_LOG_PATH))
-    with open(STATE_LOG_PATH, mode) as f:
+    ensure_dir(os.path.dirname(state_path))
+    with open(state_path, mode) as f:
         f.write(json.dumps(entry) + "\n")
 
     _state_log_initialized = True
 
 
-def log_event(event_type, **details):
+def log_event(event_type, events_path=EVENTS_LOG_PATH, **details):
     global _event_log_initialized
 
     now = datetime.now()
@@ -96,8 +96,8 @@ def log_event(event_type, **details):
     }
 
     mode = "w" if not _event_log_initialized else "a"
-    ensure_dir(os.path.dirname(EVENTS_LOG_PATH))
-    with open(EVENTS_LOG_PATH, mode) as f:
+    ensure_dir(os.path.dirname(events_path))
+    with open(events_path, mode) as f:
         f.write(json.dumps(event) + "\n")
 
     _event_log_initialized = True
